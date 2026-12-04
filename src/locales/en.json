@@ -1,0 +1,98 @@
+{
+  "role": {
+    "title": "How will you use\nSweet-th?",
+    "subtitle": "You can change this anytime in settings.",
+    "customer": "I want to order",
+    "customerDesc": "Browse nearby kitchens and order fresh meals.",
+    "merchant": "I want to cook and sell",
+    "merchantDesc": "Share your dishes and earn from your kitchen.",
+    "driver": "I want to deliver",
+    "driverDesc": "Register as a delivery driver in your area.",
+    "continue": "Continue"
+  },
+  "profile": {
+    "title": "My Profile",
+    "logout": "Log Out",
+    "switchLang": "تبديل إلى العربية"
+  },
+  "restaurant": {
+    "menu": "Menu",
+    "viewCart": "View Cart",
+    "freeDelivery": "Free Delivery",
+    "time": "20-30 min",
+    "open": "Open",
+    "closed": "Closed"
+  },
+  "cart": {
+    "title": "My Cart",
+    "empty": "Your cart is empty",
+    "emptyDesc": "Looks like you haven't added anything yet.",
+    "browse": "Browse Restaurants",
+    "clear": "Clear",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery Fee",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "success": "Order Placed Successfully! 🎉"
+  },
+  "orders": {
+    "title": "My Orders",
+    "total": "Total",
+    "reorder": "Reorder",
+    "pending": "PENDING",
+    "confirmed": "CONFIRMED",
+    "preparing": "PREPARING",
+    "on_the_way": "ON THE WAY",
+    "delivered": "DELIVERED",
+    "cancelled": "CANCELLED"
+  },
+  "merchant": {
+    "greeting": "Hello, Sweetth 👋",
+    "statusTitle": "Kitchen updates under review",
+    "statusDesc": "Updates sent successfully and are being reviewed by management.",
+    "totalSales": "Total Sales",
+    "completedOrders": "Completed Orders",
+    "ordersTitle": "Orders",
+    "ordersCount": "0 orders",
+    "noOrders": "No orders currently"
+  },
+  "tabs": {
+    "home": "Home",
+    "orders": "Orders",
+    "profile": "Profile"
+  },
+  "categories": {
+    "all": "All",
+    "cakes": "Cakes",
+    "iceCream": "Ice Cream",
+    "donuts": "Donuts",
+    "arabicSweets": "Arabic Sweets"
+  },
+  "categoryScreen": {
+    "title": "What are you craving today?",
+    "subtitle": "Choose your favorite dessert type"
+  },
+  "home": {
+    "greeting": "Hello, Ahmed 👋",
+    "location": "Downtown Dubai",
+    "search": "Search for a kitchen or dish...",
+    "popularAll": "Best Dessert Places",
+    "popularSpecific": "Best {{category}} Places",
+    "seeAll": "See All",
+    "welcomeTitle": "Welcome to Sweetth!",
+    "welcomeDesc": "Sign in or create an account to order homemade desserts.",
+    "welcomeBtn": "Sign In / Create Account",
+    "needTitle": "What do you need?",
+    "withinHour": "Within an Hour",
+    "bestSellers": "Best Sellers",
+    "healthy": "Healthy"
+  },
+  "location": {
+    "title": "Delivery / Pickup Location",
+    "current": "Deliver to Current Location",
+    "currentDesc": "Ahmed Ibrahim Street, Cairo",
+    "another": "Deliver to Another Location",
+    "anotherDesc": "Search and pick location on map"
+  },
+  "currency": "EGP"
+}

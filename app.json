@@ -1,25 +1,37 @@
 {
   "expo": {
-    "name": "sweet-thh",
-    "slug": "sweet-thh",
+    "name": "Sweet-th",
+    "slug": "sweet-th",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#C10562"
+    },
+    "plugins": [
+      "expo-dev-client",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": false 
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sweetth.app"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a5cd214d-590a-47da-94c3-0f8a23ca6c75"
+      }
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "package": "com.sweetth.app"
     }
   }
 }

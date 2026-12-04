@@ -1,0 +1,98 @@
+{
+  "role": {
+    "title": "كيف ستستخدم\nسويت-تس؟",
+    "subtitle": "يمكنك التغيير في أي وقت من الإعدادات.",
+    "customer": "أريد الطلب",
+    "customerDesc": "تصفح مطابخ قريبة منك واطلب أطباق طازجة.",
+    "merchant": "أريد الطبخ والبيع",
+    "merchantDesc": "شارك أطباقك واكسب من مطبخك.",
+    "driver": "أريد التوصيل",
+    "driverDesc": "سجل بياناتك كمندوب توصيل في منطقتك واكسب مع كل طلب.",
+    "continue": "متابعة"
+  },
+  "profile": {
+    "title": "حسابي",
+    "logout": "تسجيل الخروج",
+    "switchLang": "Switch to English"
+  },
+  "restaurant": {
+    "menu": "قائمة الطعام",
+    "viewCart": "عرض السلة",
+    "freeDelivery": "توصيل مجاني",
+    "time": "٢٠-٣٠ دقيقة",
+    "open": "مفتوح",
+    "closed": "مغلق"
+  },
+  "cart": {
+    "title": "سلة الطلبات",
+    "empty": "سلة الطلبات فارغة",
+    "emptyDesc": "يبدو أنك لم تقم بإضافة أي شيء بعد.",
+    "browse": "تصفح المطاعم",
+    "clear": "إفراغ",
+    "subtotal": "المجموع الفرعي",
+    "deliveryFee": "رسوم التوصيل",
+    "total": "الإجمالي",
+    "checkout": "إتمام الطلب",
+    "success": "تم تأكيد الطلب بنجاح! 🎉"
+  },
+  "orders": {
+    "title": "طلباتي",
+    "total": "الإجمالي",
+    "reorder": "إعادة طلب",
+    "pending": "قيد الانتظار",
+    "confirmed": "تم التأكيد",
+    "preparing": "جاري التحضير",
+    "on_the_way": "في الطريق",
+    "delivered": "تم التوصيل",
+    "cancelled": "ملغي"
+  },
+  "merchant": {
+    "greeting": "أهلاً، Sweetth 👋",
+    "statusTitle": "تعديلات المطبخ قيد المراجعة",
+    "statusDesc": "تم إرسال التعديلات بنجاح وجارٍ مراجعتها من قبل الإدارة.",
+    "totalSales": "إجمالي المبيعات",
+    "completedOrders": "الطلبات المكتملة",
+    "ordersTitle": "الطلبات",
+    "ordersCount": "0 طلب",
+    "noOrders": "لا توجد طلبات حالياً"
+  },
+  "tabs": {
+    "home": "الرئيسية",
+    "orders": "طلباتي",
+    "profile": "حسابي"
+  },
+  "categories": {
+    "all": "الكل",
+    "cakes": "كيك",
+    "iceCream": "آيس كريم",
+    "donuts": "دونتس",
+    "arabicSweets": "حلويات شرقية"
+  },
+  "categoryScreen": {
+    "title": "ماذا تشتهي اليوم؟",
+    "subtitle": "اختر نوع الحلى المفضل لديك"
+  },
+  "home": {
+    "greeting": "أهلاً، أحمد 👋",
+    "location": "وسط دبي",
+    "search": "ابحث عن مطبخ أو طبق...",
+    "popularAll": "أفضل محلات الحلويات",
+    "popularSpecific": "أفضل محلات {{category}}",
+    "seeAll": "عرض الكل",
+    "welcomeTitle": "أهلاً بك في Sweetth!",
+    "welcomeDesc": "سجل الدخول أو أنشئ حساباً لطلب الحلويات المنزلية.",
+    "welcomeBtn": "تسجيل الدخول / إنشاء حساب",
+    "needTitle": "ماذا تحتاج؟",
+    "withinHour": "خلال ساعة",
+    "bestSellers": "الأكثر مبيعاً",
+    "healthy": "صحي"
+  },
+  "location": {
+    "title": "موقع التوصيل / الاستلام",
+    "current": "التوصيل إلى الموقع الحالي",
+    "currentDesc": "شارع أحمد إبراهيم، القاهرة",
+    "another": "التوصيل إلى موقع آخر",
+    "anotherDesc": "ابحث واختر الموقع على الخريطة"
+  },
+  "currency": "ج.م"
+}
