@@ -1,3 +1,4 @@
+// src/screens/HomeScreen.tsx
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TextInput, FlatList, TouchableOpacity, ScrollView, Image, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,15 +7,25 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
 import { mockRestaurants } from '../data/mockData';
-import { Restaurant } from '../types/models';
 import { RestaurantCard } from '../components/RestaurantCard';
 import { LocationModal } from '../components/LocationModal';
 import { Colors, Typography, Spacing, Radius } from '../theme';
+import { Restaurant } from '../types/models';
 
-const CATEGORIES = [
-  { id: 'All', key: 'all' },
-  { id: 'Cakes', key: 'cakes' },
-  { id: 'Ice Cream', key: 'iceCream' },
+interface NeedItem {
+  id: string;
+  key: string;
+  img: string;
+  categoryKey: string;
+}
+
+const NEEDS: NeedItem[] = [
+  { id: '1', key: 'need1', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80', categoryKey: 'Cakes' },
+  { id: '2', key: 'need2', img: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&q=80', categoryKey: 'Ice Cream' },
+  { id: '3', key: 'need3', img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80', categoryKey: 'Donuts' },
+  { id: '4', key: 'need4', img: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?w=400&q=80', categoryKey: 'Arabic Sweets' },
+  { id: '5', key: 'need5', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80', categoryKey: 'All' },
+  { id: '6', key: 'need6', img: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=80', categoryKey: 'All' },
 ];
 
 export const HomeScreen = () => {
@@ -22,27 +33,30 @@ export const HomeScreen = () => {
   const route = useRoute<any>();
   const { t, i18n } = useTranslation();
   const { width } = useWindowDimensions();
+  
   const numColumns = width > 600 ? 2 : 1;
   const isArabic = i18n.language.startsWith('ar');
+  
   const [isLocationModalVisible, setLocationModalVisible] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // الوصفة السحرية
+  // الوصفة السحرية للاتجاهات
   const flexDir = isArabic ? 'row-reverse' : 'row';
   const textAlign = isArabic ? 'right' : 'left';
+  const alignItems = isArabic ? 'flex-end' : 'flex-start';
+
+  // الوصفة السحرية للخطوط
+  const fontRegular = isArabic ? Typography.fontArRegular : Typography.fontEnRegular;
+  const fontSemiBold = isArabic ? Typography.fontArSemiBold : Typography.fontEnSemiBold;
+  const fontBold = isArabic ? Typography.fontArBold : Typography.fontEnBold;
 
   useEffect(() => {
     if (route.params?.category) setSelectedCategory(route.params.category);
   }, [route.params]);
 
-  const filteredRestaurants = selectedCategory === 'All'
-    ? mockRestaurants
-    : mockRestaurants.filter(r => r.cuisineType === selectedCategory);
-
-  const getCategoryName = (id: string) => {
-    const cat = CATEGORIES.find(c => c.id === id);
-    return cat ? t(`categories.${cat.key}`) : id;
-  };
+  const filteredRestaurants = selectedCategory === 'All' 
+    ? mockRestaurants 
+    : mockRestaurants.filter((r: Restaurant) => r.cuisineType === selectedCategory);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -58,56 +72,69 @@ export const HomeScreen = () => {
         columnWrapperStyle={numColumns > 1 ? styles.columnWrapper : undefined}
         ListHeaderComponent={
           <>
-            {/* Location */}
-            <TouchableOpacity style={[styles.locationHeader, { flexDirection: flexDir }]} onPress={() => setLocationModalVisible(true)}>
-              <View style={{ flex: 1, alignItems: isArabic ? 'flex-end' : 'flex-start' }}>
-                <Text style={[styles.locationLabel, { textAlign }]}>{t('location.current')}</Text>
+            {/* Location Header */}
+            <TouchableOpacity style={styles.locationHeader} onPress={() => setLocationModalVisible(true)}>
+              <View style={{ alignItems }}>
+                <Text style={[styles.locationLabel, { textAlign, fontFamily: fontRegular }]}>{t('home.locationLabel')}</Text>
                 <View style={[styles.locationValueRow, { flexDirection: flexDir }]}>
-                  <Text style={[styles.locationValue, { textAlign }]}>{t('home.location')}</Text>
+                  <Text style={[styles.locationArea, { textAlign, fontFamily: fontBold }]}>{t('home.area')}</Text>
                   <Ionicons name="chevron-down" size={16} color={Colors.textDark} style={{ marginHorizontal: 4 }} />
                 </View>
+                <Text style={[styles.locationAddress, { textAlign, fontFamily: fontRegular }]}>{t('home.address')}</Text>
               </View>
             </TouchableOpacity>
 
-            {/* Search */}
+            {/* Search Bar */}
             <View style={[styles.searchContainer, { flexDirection: flexDir }]}>
               <Ionicons name="search" size={20} color={Colors.textMuted} />
-              <TextInput placeholder={t('home.search')} placeholderTextColor={Colors.textMuted} style={[styles.searchInput, { textAlign }]} />
+              <TextInput placeholder={t('home.search')} placeholderTextColor={Colors.textMuted} style={[styles.searchInput, { textAlign, fontFamily: fontRegular }]} />
             </View>
 
-            {/* Welcome Banner */}
-            <View style={[styles.welcomeBanner, { alignItems: isArabic ? 'flex-end' : 'flex-start' }]}>
-              <Text style={[styles.welcomeTitle, { textAlign }]}>{t('home.welcomeTitle')}</Text>
-              <Text style={[styles.welcomeDesc, { textAlign }]}>{t('home.welcomeDesc')}</Text>
-              <TouchableOpacity style={styles.welcomeBtn}>
-                <Text style={styles.welcomeBtnText}>{t('home.welcomeBtn')}</Text>
+            {/* Welcome / Sign In Banner - تم إرجاعه هنا */}
+            <View style={[styles.welcomeBanner, { alignItems }]}>
+              <Text style={[styles.welcomeTitle, { textAlign, fontFamily: fontBold }]}>{t('home.welcomeTitle')}</Text>
+              <Text style={[styles.welcomeDesc, { textAlign, fontFamily: fontRegular }]}>{t('home.welcomeDesc')}</Text>
+              <TouchableOpacity 
+                style={styles.welcomeBtn} 
+                onPress={() => navigation.navigate('PhoneAuth')}
+              >
+                <Text style={[styles.welcomeBtnText, { fontFamily: fontBold }]}>{t('home.welcomeBtn')}</Text>
               </TouchableOpacity>
             </View>
 
-            {/* Promo */}
+            {/* Promo Banner */}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.promoContainer, { flexDirection: flexDir }]}>
-              <View style={[styles.promoCard, { backgroundColor: '#FFF' }]}><Image source={{ uri: 'https://picsum.photos/seed/promo1/400/200' }} style={styles.promoImage} /></View>
-              <View style={[styles.promoCard, { backgroundColor: '#FFF' }]}><Image source={{ uri: 'https://picsum.photos/seed/promo2/400/200' }} style={styles.promoImage} /></View>
+              <View style={styles.promoCard}>
+                 <Image source={{uri: 'https://images.unsplash.com/photo-1559620192-032c4bc4674e?w=800&q=80'}} style={styles.promoImage} resizeMode="cover" />
+              </View>
+              <View style={styles.promoCard}>
+                 <Image source={{uri: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80'}} style={styles.promoImage} resizeMode="cover" />
+              </View>
             </ScrollView>
 
-            {/* Need Section */}
-            <Text style={[styles.sectionTitle, { textAlign, marginTop: Spacing.xl }]}>{t('home.needTitle')}</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.needContainer, { flexDirection: flexDir }]}>
-              <TouchableOpacity style={styles.needCard}>
-                <Ionicons name="time-outline" size={30} color={Colors.primary} />
-                <Text style={styles.needText}>{t('home.withinHour')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.needCard}>
-                <Ionicons name="star-outline" size={30} color={Colors.primary} />
-                <Text style={styles.needText}>{t('home.bestSellers')}</Text>
-              </TouchableOpacity>
-            </ScrollView>
+            {/* What do you need? */}
+            <Text style={[styles.sectionTitle, { textAlign, fontFamily: fontBold, marginTop: Spacing.xl }]}>{t('home.needTitle')}</Text>
+            <View style={[styles.gridContainer, { flexDirection: flexDir }]}>
+              {NEEDS.map((item: NeedItem) => (
+                <TouchableOpacity 
+                  key={item.id} 
+                  style={styles.gridCard}
+                  onPress={() => {
+                    const categoryName = item.categoryKey === 'All' 
+                      ? (isArabic ? 'كل الحلويات' : 'All Sweets') 
+                      : t(`categories.${item.categoryKey.toLowerCase().replace(' ', '')}`) || item.categoryKey;
+                    navigation.navigate('CategoryDetails', { categoryName, categoryKey: item.categoryKey });
+                  }}
+                >
+                  <Text style={[styles.gridText, { fontFamily: fontSemiBold }]}>{t(`home.${item.key}`)}</Text>
+                  <Image source={{ uri: item.img }} style={styles.gridImage} />
+                </TouchableOpacity>
+              ))}
+            </View>
 
-            {/* Section Title */}
+            {/* Title */}
             <View style={[styles.sectionHeader, { marginTop: Spacing.xl }]}>
-              <Text style={[styles.sectionTitle, { textAlign }]}>
-                {selectedCategory === 'All' ? t('home.popularAll') : t('home.popularSpecific', { category: getCategoryName(selectedCategory) })}
-              </Text>
+              <Text style={[styles.sectionTitle, { textAlign, fontFamily: fontBold }]}>{t('home.kitchensNear')}</Text>
             </View>
           </>
         }
@@ -123,25 +150,39 @@ export const HomeScreen = () => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.white },
-  listContent: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.xxl },
+  listContent: { paddingHorizontal: Spacing.lg, paddingBottom: 120 },
   columnWrapper: { gap: Spacing.md },
+  
+  // Location
   locationHeader: { marginTop: Spacing.sm, marginBottom: Spacing.lg },
-  locationLabel: { fontFamily: Typography.fontArRegular, fontSize: 12, color: Colors.textMuted },
-  locationValueRow: { alignItems: 'center' },
-  locationValue: { fontFamily: Typography.fontArBold, fontSize: 18, color: Colors.textDark },
-  searchContainer: { alignItems: 'center', backgroundColor: Colors.background, borderRadius: Radius.pill, paddingHorizontal: Spacing.md, height: 52, marginBottom: Spacing.xl },
-  searchInput: { flex: 1, marginHorizontal: Spacing.sm, fontFamily: Typography.fontArRegular, fontSize: 15, color: Colors.textDark },
+  locationLabel: { fontSize: 13, color: Colors.textMuted },
+  locationValueRow: { alignItems: 'center', marginVertical: 2 },
+  locationArea: { fontSize: 20, color: Colors.textDark },
+  locationAddress: { fontSize: 14, color: Colors.textMuted },
+
+  // Search
+  searchContainer: { alignItems: 'center', backgroundColor: '#F9F9F9', borderRadius: Radius.pill, paddingHorizontal: Spacing.lg, height: 50, marginBottom: Spacing.xl },
+  searchInput: { flex: 1, marginHorizontal: Spacing.sm, fontSize: 15, color: Colors.textDark },
+
+  // Welcome Banner
   welcomeBanner: { backgroundColor: Colors.primary, borderRadius: Radius.card, padding: Spacing.xl, marginBottom: Spacing.xl },
-  welcomeTitle: { fontFamily: Typography.fontArBold, fontSize: 20, color: Colors.white, marginBottom: Spacing.sm, width: '100%' },
-  welcomeDesc: { fontFamily: Typography.fontArRegular, fontSize: 14, color: Colors.white, opacity: 0.9, marginBottom: Spacing.lg, width: '100%' },
+  welcomeTitle: { fontSize: 20, color: Colors.white, marginBottom: Spacing.sm, width: '100%' },
+  welcomeDesc: { fontSize: 14, color: Colors.white, opacity: 0.9, marginBottom: Spacing.lg, width: '100%' },
   welcomeBtn: { backgroundColor: Colors.white, height: 44, borderRadius: Radius.pill, justifyContent: 'center', alignItems: 'center', width: '100%' },
-  welcomeBtnText: { fontFamily: Typography.fontArBold, fontSize: 15, color: Colors.primary },
+  welcomeBtnText: { fontSize: 15, color: Colors.primary },
+
+  // Promo
   promoContainer: { gap: Spacing.md, paddingBottom: Spacing.md },
-  promoCard: { width: 280, height: 140, borderRadius: Radius.card, overflow: 'hidden', marginEnd: Spacing.md },
+  promoCard: { width: 320, height: 160, borderRadius: Radius.card, overflow: 'hidden', marginEnd: Spacing.md, backgroundColor: Colors.background },
   promoImage: { width: '100%', height: '100%' },
-  needContainer: { gap: Spacing.md, paddingVertical: Spacing.md },
-  needCard: { backgroundColor: Colors.background, width: 100, height: 100, borderRadius: Radius.card, justifyContent: 'center', alignItems: 'center', padding: Spacing.sm, gap: Spacing.sm },
-  needText: { fontFamily: Typography.fontArSemiBold, fontSize: 12, color: Colors.textDark, textAlign: 'center' },
-  sectionHeader: { alignItems: 'center', marginBottom: Spacing.lg },
-  sectionTitle: { fontFamily: Typography.fontArBold, fontSize: 20, color: Colors.textDark, width: '100%' },
+
+  // Grid
+  gridContainer: { flexWrap: 'wrap', justifyContent: 'space-between', gap: Spacing.md },
+  gridCard: { width: '31%', backgroundColor: '#F5F5F5', borderRadius: Radius.card, height: 130, overflow: 'hidden', alignItems: 'center', justifyContent: 'space-between', paddingTop: Spacing.sm, paddingBottom: 0 },
+  gridImage: { width: '100%', height: 80, marginTop: 'auto' },
+  gridText: { fontSize: 13, color: Colors.textDark, textAlign: 'center', paddingHorizontal: 4 },
+
+  // Section
+  sectionHeader: { marginBottom: Spacing.lg },
+  sectionTitle: { fontSize: 20, color: Colors.textDark, width: '100%' },
 });

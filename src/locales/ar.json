@@ -72,20 +72,36 @@
     "title": "ماذا تشتهي اليوم؟",
     "subtitle": "اختر نوع الحلى المفضل لديك"
   },
+  "categoryDetails": {
+  "kitchensNearby": "{{count}} مطابخ قريبة",
+  "searchIn": "ابحث في {{category}}",
+  "nearest": "الأقرب إليك",
+  "readyNow": "جاهز الآن",
+  "within1Hour": "خلال ساعة",
+  "dishDetails": "تفاصيل الطبق",
+  "prepTime": "وقت التحضير",
+  "hours": "ساعات",
+  "add": "إضافة"
+},
   "home": {
-    "greeting": "أهلاً، أحمد 👋",
-    "location": "وسط دبي",
-    "search": "ابحث عن مطبخ أو طبق...",
-    "popularAll": "أفضل محلات الحلويات",
-    "popularSpecific": "أفضل محلات {{category}}",
-    "seeAll": "عرض الكل",
-    "welcomeTitle": "أهلاً بك في Sweetth!",
+    "locationLabel": "موقع التوصيل / الاستلام",
+    "area": "العسارة",
+    "address": "شارع أحمد إبراهيم، القاهرة",
+    "search": "ابحث عن مطبخ أو طبق",
+    "welcomeTitle": "أهلاً بك في سويت-تس!",
     "welcomeDesc": "سجل الدخول أو أنشئ حساباً لطلب الحلويات المنزلية.",
     "welcomeBtn": "تسجيل الدخول / إنشاء حساب",
     "needTitle": "ماذا تحتاج؟",
-    "withinHour": "خلال ساعة",
-    "bestSellers": "الأكثر مبيعاً",
-    "healthy": "صحي"
+    "need1": "كيك",
+    "need2": "آيس كريم",
+    "need3": "دونتس",
+    "need4": "حلويات شرقية",
+    "need5": "الأكثر مبيعاً",
+    "need6": "كل الحلويات",
+    "kitchensNear": "مطابخ قريبة منك",
+    "popularAll": "أفضل محلات الحلويات",
+    "popularSpecific": "أفضل محلات {{category}}",
+    "seeAll": "عرض الكل"
   },
   "location": {
     "title": "موقع التوصيل / الاستلام",
@@ -93,6 +109,17 @@
     "currentDesc": "شارع أحمد إبراهيم، القاهرة",
     "another": "التوصيل إلى موقع آخر",
     "anotherDesc": "ابحث واختر الموقع على الخريطة"
+  },
+  "auth": {
+    "phoneTitle": "أدخل رقم هاتفك المحمول",
+    "phoneSubtitle": "سنستخدم رقم هاتفك لتسجيل الدخول والوصول إلى حسابك.",
+    "terms": "بالمتابعة، أنت توافق على شروط الخدمة وسياسة الخصوصية الخاصة بـ Sweetth.",
+    "continue": "متابعة",
+    "passTitle": "إنشاء كلمة مرور لحسابك",
+    "passSubtitle": "اختر كلمة مرور يسهل تذكرها لاستخدامها عند تسجيل الدخول لاحقاً.",
+    "passwordLabel": "كلمة المرور",
+    "confirmPasswordLabel": "تأكيد كلمة المرور",
+    "save": "حفظ ومتابعة"
   },
   "currency": "ج.م"
 }

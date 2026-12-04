@@ -72,20 +72,36 @@
     "title": "What are you craving today?",
     "subtitle": "Choose your favorite dessert type"
   },
+  "categoryDetails": {
+  "kitchensNearby": "{{count}} kitchens nearby",
+  "searchIn": "Search in {{category}}",
+  "nearest": "Nearest to You",
+  "readyNow": "Ready Now",
+  "within1Hour": "Within 1 hour",
+  "dishDetails": "Dish Details",
+  "prepTime": "Prep Time",
+  "hours": "hrs",
+  "add": "Add"
+},
   "home": {
-    "greeting": "Hello, Ahmed 👋",
-    "location": "Downtown Dubai",
-    "search": "Search for a kitchen or dish...",
-    "popularAll": "Best Dessert Places",
-    "popularSpecific": "Best {{category}} Places",
-    "seeAll": "See All",
-    "welcomeTitle": "Welcome to Sweetth!",
+    "locationLabel": "Delivery / Pickup Location",
+    "area": "El Aasara",
+    "address": "Ahmed Ibrahim Street, Cairo",
+    "search": "Search for a kitchen or dish",
+    "welcomeTitle": "Welcome to Sweet-th!",
     "welcomeDesc": "Sign in or create an account to order homemade desserts.",
     "welcomeBtn": "Sign In / Create Account",
     "needTitle": "What do you need?",
-    "withinHour": "Within an Hour",
-    "bestSellers": "Best Sellers",
-    "healthy": "Healthy"
+    "need1": "Cakes",
+    "need2": "Ice Cream",
+    "need3": "Donuts",
+    "need4": "Arabic Sweets",
+    "need5": "Best Sellers",
+    "need6": "All Sweets",
+    "kitchensNear": "Kitchens Near You",
+    "popularAll": "Best Dessert Places",
+    "popularSpecific": "Best {{category}} Places",
+    "seeAll": "See All"
   },
   "location": {
     "title": "Delivery / Pickup Location",
@@ -93,6 +109,17 @@
     "currentDesc": "Ahmed Ibrahim Street, Cairo",
     "another": "Deliver to Another Location",
     "anotherDesc": "Search and pick location on map"
+  },
+  "auth": {
+    "phoneTitle": "Enter your mobile number",
+    "phoneSubtitle": "We will use your phone number to log in and access your account.",
+    "terms": "By continuing, you agree to Terms of Service and Privacy Policy of Sweetth.",
+    "continue": "Continue",
+    "passTitle": "Create a Password for Your Account",
+    "passSubtitle": "Choose a memorable password to use when signing in later.",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "save": "Save & Continue"
   },
   "currency": "EGP"
 }
